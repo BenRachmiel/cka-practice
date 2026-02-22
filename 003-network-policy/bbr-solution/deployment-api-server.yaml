@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: api-server
+  name: api-server
+  namespace: production
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-server
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: api-server
+    spec:
+      containers:
+      - image: docker.io/nginx
+        name: nginx
+        ports:
+        - containerPort: 8080
+        resources: {}
+status: {}

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: monitoring-agent
+  name: monitoring-agent
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: monitoring-agent
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: monitoring-agent
+    spec:
+      containers:
+      - image: docker.io/busybox
+        name: busybox
+        command:
+          - sleep
+          - "3600"
+        resources: {}
+status: {}
